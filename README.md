@@ -2,7 +2,7 @@
 
 LaTeX template for the thesis of the **MSc in Physics with specialisation in Fundamental Physics** (Maestría en Física, mención Física Fundamental) at Yachay Tech University.
 
-It follows the postgraduate presentation rules (*Anexo 3. Formato de presentación*): A4 paper, Times font, 10 pt, 1.5 line spacing, and no page numbers or running headers on the initial pages. The thesis is written in English. The cover page, *Autoría* and *Autorización de publicación* pages are generated in Spanish.
+It follows the postgraduate presentation rules (*Anexo 3. Formato de presentación*): A4 paper, Times font, 11 pt, 1.5 line spacing, and no page numbers or running headers on the initial pages. The thesis is written in English. The cover page, *Autoría* and *Autorización de publicación* pages are generated in Spanish.
 
 Read the style guide first: [`style_guide/style_guide.pdf`](style_guide/style_guide.pdf) (two pages).
 
@@ -25,7 +25,7 @@ Read the style guide first: [`style_guide/style_guide.pdf`](style_guide/style_gu
 
 1. Download this repository as a ZIP file (on GitHub: **Code → Download ZIP**). Do not unzip it.
 2. In [Overleaf](https://www.overleaf.com), click **New Project → Upload Project** and select the ZIP file.
-3. Open **Menu** (top left) and check that **Compiler** is `pdfLaTeX` and **Main document** is `main.tex`.
+3. Open **Menu** (top left) and check that **Main document** is `main.tex`. Check that the **Compiler** is either `LuaLaTeX` (recommended) or `pdfLaTeX`.
 4. Click **Recompile**. Overleaf runs BibTeX automatically.
 
 To read the style guide on Overleaf, open `style_guide/style_guide.pdf` from the file list.
@@ -61,4 +61,4 @@ Until you cite something, BibTeX prints the message "I found no \citation comman
 
 ## Credits
 
-Template by Yachay Tech University. Created by [D. Villarruel-Yánez](https://github.com/dvillarruelyanez), updated by [Y. Males-Araujo ](https://github.com/whyyorlantaken), and adapted for the MSc in Physics (Fundamental Physics) in 2026.
+Template by Yachay Tech University. Created by [D. Villarruel-Yánez](https://github.com/dvillarruelyanez), updated by [Y. Males-Araujo ](https://github.com/whyyorlantaken), and adapted for the MSc in Physics (Fundamental Physics) in 2026. Updated to the current form by [D. Villarruel-Yánez](https://github.com/dvillarruelyanez).
