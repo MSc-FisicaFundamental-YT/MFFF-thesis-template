@@ -522,14 +522,14 @@ FUNCTION {format.note}
 }
 
 FUNCTION {format.eprint}
-{ eprint duplicate$ empty$
-    'skip$
-    { "[\eprint" 
+{ eprint empty$
+    { "" }
+    { "["
       archiveprefix empty$
-        'skip$
-        { "[" * archiveprefix * "]" * }
+        { "arXiv" }
+        { archiveprefix }
       if$
-      "{" * swap$ * "}]" *
+      * ":" * eprint * "]" *
     }
   if$
 }
@@ -846,14 +846,12 @@ FUNCTION {first.page}
 }
 
 FUNCTION {format.journal.pages}
-{ pages empty$
-    { format.eprint outputeprint }
+{ volume field.or.null
+  pages empty$
+    'skip$
     { duplicate$ empty$
-        { pop$ format.pages }
-        {
-          ", " *
-          pages first.page *
-        }
+        { pop$ pages first.page }
+        { ", " * pages first.page * }
       if$
     }
   if$
@@ -1025,18 +1023,35 @@ FUNCTION {format.full.book.spec}
 }
 
 FUNCTION {make.href.hyperref}
-{
-  "\href{" swap$ * "}{" * swap$ * "}" * 
+{ field.or.null 't :=
+  field.or.null
+  duplicate$ empty$ t empty$ or
+    'skip$
+    { "\href{" t * "}{" * swap$ * "}" * }
+  if$
+}
+
+FUNCTION {format.eprint.link}
+{ format.eprint
+  adsurl empty$
+    { archiveprefix empty$
+        { "https://arxiv.org/abs/" eprint * make.href.hyperref }
+        { archiveprefix "l" change.case$ "arxiv" =
+            { "https://arxiv.org/abs/" eprint * make.href.hyperref }
+            'skip$
+          if$
+        }
+      if$
+    }
+    { adsurl make.href.hyperref }
+  if$
 }
 
 FUNCTION {format.journal}
-{ journal empty$
-    { "" }
-    { doi empty$
-        { journal }
-        { "\href{http://dx.doi.org/" doi * "}{\color{magenta}" * journal * "}" * }
-      if$
-    }
+{ journal field.or.null
+  doi empty$
+    'skip$
+    { "https://doi.org/" doi * make.href.hyperref }
   if$
 }
 
@@ -1046,18 +1061,24 @@ FUNCTION {article}
   author format.key output
   format.date "year" output.check
   date.block
+
   crossref missing$
     { format.journal output
-      format.vol.num.pages output
+
+      pages empty$ eprint empty$ not and
+        { format.journal.pages output
+          format.eprint.link outputeprint
+        }
+        { format.journal.pages
+          adsurl make.href.hyperref output
+        }
+      if$
     }
     { format.article.crossref output.nonnull
-      format.pages output
+      format.pages adsurl make.href.hyperref output
     }
   if$
-  adsurl empty$
-    { format.journal.pages }
-    { format.journal.pages adsurl make.href.hyperref }
-  if$
+
   format.note output
   fin.entry
 }
@@ -1147,8 +1168,7 @@ FUNCTION {inproceedings}
       format.publisher
     }
   if$
-  format.pages output
-  adsurl make.href.hyperref
+  format.pages adsurl make.href.hyperref output
   format.note output
   fin.entry
 }
@@ -1195,13 +1215,14 @@ FUNCTION {misc}
 }
 
 FUNCTION {format.phdtitle}
-{ title empty$
-    { "" }
+{ title field.or.null
+  adsurl empty$
     { doi empty$
-        { title }
-        { "\href{" adsurl * "}{\color{magenta}" * title * "}" * }
+        'skip$
+        { "https://doi.org/" doi * make.href.hyperref }
       if$
     }
+    { adsurl make.href.hyperref }
   if$
 }
 
@@ -1211,7 +1232,7 @@ FUNCTION {phdthesis}
   author format.key output
   format.date "year" output.check
   date.block
-  format.phdtitle adsurl make.href.hyperref output 
+  format.phdtitle output
   bbl.phdthesis format.thesis.type output.nonnull
   school "school" output.check
   address output
@@ -1238,8 +1259,7 @@ FUNCTION {proceedings}
       address output
     }
   if$
-  format.pages output
-  adsurl make.href.hyperref
+  format.pages adsurl make.href.hyperref output
   format.note output
   fin.entry
 }
